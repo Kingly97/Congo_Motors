@@ -16,29 +16,18 @@ const WHATSAPP_NUMBER = "242067933469";
 ========================================== */
 
 const brands = [
-    "Toyota",
-    "Suzuki",
-    "Kia",
-    "Hyundai",
-    "Lexus",
-    "Nissan",
-    "Mercedes-Benz",
-    "BMW",
-    "Land Rover",
-    "Jetour"
+    "Toyota", "Suzuki", "Kia", "Hyundai", "Lexus",
+    "Nissan", "Mercedes-Benz", "BMW", "Land Rover",
+    "Jetour", "Changan", "Mitsubishi", "Jeep"
 ];
 
 
 /* ==========================================
    3. LISTE DES VÉHICULES
-
-   C'EST ICI QUE TU AJOUTERAS TES VOITURES.
-
-   Copie un objet existant et modifie
-   ses informations.
 ========================================== */
 
 const vehicles = [
+
     {
         id: 1,
         brand: "Jetour",
@@ -52,11 +41,12 @@ const vehicles = [
         drivetrain: "4x4",
         engine: "2.0L",
         trim: "Full Options",
+        seats: null,
         color: "Noir",
         suspension: "Neuve, impeccable",
         negotiable: false,
         location: "Pointe-Noire",
-        image: "images/jetour-t1.png",
+        image: "images/jetour-t1.jpeg",
         description: "Jetour T1 4x4 Full Options de 2025. Véhicule en excellent état avec seulement 1 662 km au compteur. Motorisation essence 2.0L, boîte automatique et transmission intégrale 4x4. Suspension impeccable, peinture noire et climatisation très performante.",
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par votre Jetour T1 4x4 2025 à 18 000 000 FCFA."
     },
@@ -74,11 +64,12 @@ const vehicles = [
         drivetrain: "4x4",
         engine: "2.0L",
         trim: "Kit Defender",
+        seats: null,
         color: "Noir",
         suspension: "Neuve, impeccable",
         negotiable: false,
         location: "Pointe-Noire",
-        image: "images/jetour-t2.png",
+        image: "images/jetour-t2.jpeg",
         description: "Jetour T2 4x4 Kit Defender de 2025. Un SUV au look robuste avec 7 202 km au compteur. Motorisation essence 2.0L, boîte automatique, transmission intégrale 4x4, suspension impeccable, peinture noire et climatisation très performante.",
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par votre Jetour T2 4x4 Kit Defender 2025 à 19 000 000 FCFA."
     },
@@ -96,49 +87,369 @@ const vehicles = [
         drivetrain: "4x2",
         engine: "1.5L",
         trim: "Full Options",
+        seats: null,
         color: "Blanc",
         suspension: "Neuve, impeccable",
         negotiable: true,
         location: "Pointe-Noire",
-        image: "images/jetour-x70.png",
+        image: "images/jetour-x70.jpeg",
         description: "Jetour X70 Plus Full Options de 2025. Véhicule de 5 000 km, motorisation essence 1.5L, boîte automatique et transmission 4x2. Peinture blanche, suspension impeccable et climatisation très performante. Prix négociable.",
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par votre Jetour X70 Plus 2025 à 15 000 000 FCFA."
+    },
+
+    {
+        id: 4,
+        brand: "Toyota",
+        model: "Land Cruiser 250 Prado",
+        year: 2025,
+        price: 55000000,
+        condition: "Neuf",
+        mileage: 0,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "2.8L Diesel",
+        trim: "TX",
+        seats: null,
+        color: "Noir",
+        suspension: "Neuve",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-prado-250.jpeg",
+        description: "Toyota Land Cruiser 250 Prado TX de 2025. 0 km, moteur diesel 2.8L, boîte automatique et transmission 4x4. Peinture noire et suspension neuve.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota Land Cruiser 250 Prado 2025 à 55 000 000 FCFA."
+    },
+
+    {
+        id: 5,
+        brand: "Mercedes-Benz",
+        model: "GLC 350e",
+        year: 2017,
+        price: 22000000,
+        condition: "Occasion",
+        mileage: 43000,
+        fuel: "Hybride essence-électrique",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "2.0L + moteur électrique",
+        trim: "EQ Power",
+        seats: null,
+        color: "Blanc",
+        suspension: "D'origine, neuve",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/mercedes-glc-350e.jpeg",
+        description: "Mercedes-Benz GLC 350e EQ Power de 2017. 43 000 km, motorisation hybride essence-électrique, boîte automatique et transmission 4x4.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par la Mercedes GLC 350e 2017 à 22 000 000 FCFA."
+    },
+
+    {
+        id: 6,
+        brand: "Toyota",
+        model: "Hilux Revo",
+        year: 2023,
+        price: 31000000,
+        condition: "Neuf",
+        mileage: 0,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "5L",
+        trim: "Revo",
+        seats: null,
+        color: "Argenté",
+        suspension: "Neuve",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-hilux-revo.jpeg",
+        description: "Toyota Hilux Revo 2023. 0 km, boîte automatique, transmission 4x4, motorisation diesel et peinture argentée.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota Hilux Revo 2023 à 31 000 000 FCFA."
+    },
+
+    {
+        id: 7,
+        brand: "Toyota",
+        model: "Land Cruiser 300 GXR",
+        year: 2022,
+        price: 60000000,
+        condition: "Occasion",
+        mileage: 17983,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "Non précisée",
+        trim: "GXR",
+        seats: null,
+        color: "Blanc",
+        suspension: "Neuve d'origine, impeccable",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-land-cruiser-300.jpeg",
+        description: "Toyota Land Cruiser 300 GXR de 2022. 17 983 km, motorisation diesel, boîte automatique et transmission intégrale 4x4.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota Land Cruiser 300 GXR 2022 à 60 000 000 FCFA."
+    },
+
+    {
+        id: 8,
+        brand: "Hyundai",
+        model: "Tucson",
+        year: 2014,
+        price: 5500000,
+        condition: "Occasion",
+        mileage: 81000,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "D'origine 16V",
+        trim: "Limited",
+        seats: 5,
+        color: "Argenté",
+        suspension: "Excellente",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/hyundai-tucson.jpeg",
+        description: "Hyundai Tucson Limited de 2014. 81 000 km, moteur essence 16V, boîte automatique, transmission 4x4 et configuration 5 places.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Hyundai Tucson Limited 2014 à 5 500 000 FCFA."
+    },
+
+    {
+        id: 9,
+        brand: "Toyota",
+        model: "RAV4 Série 2",
+        year: 2006,
+        price: 4900000,
+        condition: "Occasion",
+        mileage: null,
+        fuel: "Essence",
+        transmission: "Manuelle",
+        drivetrain: "4x4",
+        engine: "VVT-I",
+        trim: "Bien équipée",
+        seats: null,
+        color: "Rouge",
+        suspension: "Excellente",
+        negotiable: false,
+        location: "Pointe-Noire",
+        image: "images/toyota-rav4.jpeg",
+        description: "Toyota RAV4 Série 2 de 2006. Motorisation essence VVT-I, boîte manuelle et transmission 4x4. Vente urgente, prix non négociable.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota RAV4 Série 2 de 2006 à 4 900 000 FCFA."
+    },
+
+    {
+        id: 10,
+        brand: "Lexus",
+        model: "RX300 ZZ",
+        year: null,
+        price: 5500000,
+        condition: "Occasion",
+        mileage: null,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "Non précisée",
+        trim: "Full Options",
+        seats: null,
+        color: "Noir",
+        suspension: "Excellente",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/lexus-rx300.jpeg",
+        description: "Lexus RX300 ZZ Full Options. Motorisation essence, boîte automatique, transmission 4x4 et peinture noire.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Lexus RX300 ZZ à 5 500 000 FCFA."
+    },
+
+    {
+        id: 11,
+        brand: "Jetour",
+        model: "Dashing",
+        year: 2024,
+        price: 13500000,
+        condition: "Occasion",
+        mileage: 8722,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "Propulsion",
+        engine: "1.5T",
+        trim: "Full Options",
+        seats: null,
+        color: "Blanc",
+        suspension: "Neuve",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/jetour-dashing.jpeg",
+        description: "Jetour Dashing Full Options de 2024. 8 722 km, moteur essence 1.5T, boîte automatique et propulsion.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Jetour Dashing 2024 à 13 500 000 FCFA."
+    },
+
+    {
+        id: 12,
+        brand: "Toyota",
+        model: "Land Cruiser 200 VX.R V8",
+        year: null,
+        price: 17500000,
+        condition: "Occasion",
+        mileage: null,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "V8",
+        trim: "VX.R",
+        seats: null,
+        color: "Noir",
+        suspension: "Neuve",
+        negotiable: true,
+        location: "Brazzaville",
+        image: "images/toyota-land-cruiser-200.jpeg",
+        description: "Toyota Land Cruiser 200 VX.R V8. Motorisation essence V8, boîte automatique, transmission 4x4 et peinture noire. Disponible à Brazzaville.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota Land Cruiser 200 VX.R V8 à 17 500 000 FCFA."
+    },
+
+    {
+        id: 13,
+        brand: "Toyota",
+        model: "Land Cruiser 300 VX.R+",
+        year: 2026,
+        price: 95000000,
+        condition: "Neuf",
+        mileage: 0,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "Non renseignée",
+        trim: "VX.R+",
+        seats: 7,
+        color: "Argenté",
+        suspension: "Excellente",
+        airConditioning: "Très performante",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-lc300-vxr-plus.jpeg",
+        description: "Toyota Land Cruiser 300 VX.R+ de 2026. 0 km, 7 places, boîte automatique, transmission intégrale 4x4 et motorisation diesel. Suspension excellente et peinture argentée.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota Land Cruiser 300 VX.R+ 2026 à 95 000 000 FCFA."
+    },
+
+    {
+        id: 14,
+        brand: "Changan",
+        model: "Uni-K",
+        year: 2025,
+        price: 25000000,
+        condition: "Occasion",
+        mileage: 49869,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "Non précisée",
+        engine: "2.0T",
+        trim: "Full Options",
+        seats: 5,
+        color: "Noir",
+        suspension: "Excellente",
+        airConditioning: "Très performante",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/changan-uni-k.jpeg",
+        description: "Changan Uni-K Full Options de 2025. 49 869 km, moteur essence 2.0T, boîte automatique, suspension excellente et peinture noire.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Changan Uni-K 2025 à 25 000 000 FCFA."
+    },
+
+    {
+        id: 15,
+        brand: "Mitsubishi",
+        model: "Montero Sport",
+        year: 2018,
+        price: 18500000,
+        condition: "Occasion",
+        mileage: 7049,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "V6",
+        trim: "Full Options",
+        seats: 7,
+        color: "Noir",
+        suspension: "Excellente",
+        airConditioning: "Très performante",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/mitsubishi-montero-sport.jpeg",
+        description: "Mitsubishi Montero Sport Full Options de 2018. 7 049 km, moteur essence V6, boîte automatique, transmission 4x4 et configuration 7 places.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Mitsubishi Montero Sport 2018 à 18 500 000 FCFA."
+    },
+
+    {
+        id: 16,
+        brand: "Kia",
+        model: "Sorento TLX",
+        year: 2014,
+        price: 4500000,
+        condition: "Occasion",
+        mileage: 59000,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "Propulsion",
+        engine: "CRDI 16V",
+        trim: "TLX",
+        seats: 7,
+        color: "Argenté",
+        suspension: "Excellente",
+        airConditioning: "Très performante",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/kia-sorento-tlx.jpeg",
+        description: "Kia Sorento TLX de 2014. 59 000 km, moteur diesel CRDI 16V, boîte automatique, propulsion et configuration 7 places.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Kia Sorento TLX 2014 à 4 500 000 FCFA."
+    },
+
+    {
+        id: 17,
+        brand: "Jeep",
+        model: "Renegade ZZ",
+        year: 2019,
+        price: 9500000,
+        condition: "Occasion",
+        mileage: 66999,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "Très robuste",
+        trim: "Full Options",
+        seats: 5,
+        color: "Vert fluo",
+        suspension: "Excellente",
+        airConditioning: "Très performante",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/jeep-renegade.jpeg",
+        description: "Jeep Renegade ZZ Full Options de 2019. 66 999 km, moteur essence, boîte automatique, transmission 4x4 et peinture vert fluo.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par la Jeep Renegade 2019 à 9 500 000 FCFA."
     }
+
 ];
+
 
 /* ==========================================
    4. ÉLÉMENTS HTML
 ========================================== */
 
 const brandsGrid = document.getElementById("brands-grid");
-
 const vehiclesGrid = document.getElementById("vehicles-grid");
-
 const searchInput = document.getElementById("vehicle-search");
-
 const conditionFilter = document.getElementById("condition-filter");
-
+const locationFilter = document.getElementById("location-filter");
 const resetFilterButton = document.getElementById("reset-filter");
-
 const catalogueTitle = document.getElementById("catalogue-title");
-
 const vehicleCount = document.getElementById("vehicle-count");
-
 const catalogueEmpty = document.getElementById("catalogue-empty");
-
 const vehicleModal = document.getElementById("vehicle-modal");
-
 const vehicleModalBody = document.getElementById("vehicle-modal-body");
-
 const modalClose = document.getElementById("modal-close");
 
 
 /* ==========================================
-   5. VARIABLES DE FILTRAGE
+   5. VARIABLES
 ========================================== */
 
 let selectedBrand = "";
-
 let selectedVehicle = null;
 
 
@@ -147,47 +458,58 @@ let selectedVehicle = null;
 ========================================== */
 
 function formatPrice(price) {
-
-    if (!price || price <= 0) {
+    if (price === null || price === undefined || price <= 0) {
         return "Prix sur demande";
     }
 
-    return new Intl.NumberFormat("fr-FR")
-        .format(price) + " FCFA";
-
+    return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
 }
 
 
 function formatMileage(mileage) {
+    if (mileage === null || mileage === undefined) {
+        return "Non renseigné";
+    }
 
-    return new Intl.NumberFormat("fr-FR")
-        .format(mileage) + " km";
+    return new Intl.NumberFormat("fr-FR").format(mileage) + " km";
+}
 
+
+function formatYear(year) {
+    return year === null || year === undefined
+        ? "Non renseignée"
+        : year;
+}
+
+
+function displayValue(value) {
+    if (value === null || value === undefined || value === "") {
+        return "Non renseigné";
+    }
+
+    return escapeHTML(value);
 }
 
 
 function escapeHTML(value) {
-
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
-
 }
 
 
 function getWhatsAppLink(vehicle) {
-
-    const message = `
+    const message = vehicle.whatsappMessage || `
 Bonjour Congo Motors,
 
 Je suis intéressé par le véhicule suivant :
 
 Marque : ${vehicle.brand}
 Modèle : ${vehicle.model}
-Année : ${vehicle.year}
+Année : ${formatYear(vehicle.year)}
 Prix : ${formatPrice(vehicle.price)}
 
 Pourriez-vous me donner plus d'informations ?
@@ -196,7 +518,6 @@ Merci.
     `.trim();
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
 }
 
 
@@ -205,11 +526,9 @@ Merci.
 ========================================== */
 
 function renderBrands() {
-
     if (!brandsGrid) return;
 
     brandsGrid.innerHTML = brands.map(brand => {
-
         const brandVehicles = vehicles.filter(
             vehicle => vehicle.brand === brand
         );
@@ -222,44 +541,37 @@ function renderBrands() {
                 type="button"
                 data-brand="${escapeHTML(brand)}"
             >
-
                 <span>${escapeHTML(brand)}</span>
 
                 <small>
                     ${brandVehicles.length}
                     ${brandVehicles.length === 1 ? "véhicule" : "véhicules"}
                 </small>
-
             </button>
         `;
-
     }).join("");
-
 }
 
 
 /* ==========================================
-   8. CRÉATION D'UNE CARTE VOITURE
+   8. CARTE VÉHICULE
 ========================================== */
 
 function createVehicleCard(vehicle) {
-
     return `
         <article class="vehicle-card">
 
             <div class="vehicle-image">
-
                 <img
                     src="${escapeHTML(vehicle.image)}"
                     alt="${escapeHTML(vehicle.brand + " " + vehicle.model)}"
                     loading="lazy"
-                    onerror="this.onerror=null;this.src='images/default-car.jpg';"
+                    onerror="this.onerror=null;this.src='images/default-car.jpeg';"
                 >
 
                 <span class="vehicle-condition">
                     ${escapeHTML(vehicle.condition)}
                 </span>
-
             </div>
 
             <div class="vehicle-info">
@@ -268,28 +580,16 @@ function createVehicleCard(vehicle) {
                     ${escapeHTML(vehicle.brand)}
                 </span>
 
-                <h3>
-                    ${escapeHTML(vehicle.model)}
-                </h3>
+                <h3>${escapeHTML(vehicle.model)}</h3>
 
                 <span class="vehicle-year">
-                    Année ${escapeHTML(vehicle.year)}
+                    Année ${formatYear(vehicle.year)}
                 </span>
 
                 <div class="vehicle-specs">
-
-                    <span>
-                        ${escapeHTML(vehicle.fuel)}
-                    </span>
-
-                    <span>
-                        ${escapeHTML(vehicle.transmission)}
-                    </span>
-
-                    <span>
-                        ${formatMileage(vehicle.mileage)}
-                    </span>
-
+                    <span>${escapeHTML(vehicle.fuel)}</span>
+                    <span>${escapeHTML(vehicle.transmission)}</span>
+                    <span>${formatMileage(vehicle.mileage)}</span>
                 </div>
 
                 <div class="vehicle-price">
@@ -318,10 +618,8 @@ function createVehicleCard(vehicle) {
                 </div>
 
             </div>
-
         </article>
     `;
-
 }
 
 
@@ -330,13 +628,16 @@ function createVehicleCard(vehicle) {
 ========================================== */
 
 function getFilteredVehicles() {
-
     const searchTerm = searchInput
         ? searchInput.value.trim().toLowerCase()
         : "";
 
     const condition = conditionFilter
         ? conditionFilter.value
+        : "";
+
+    const location = locationFilter
+        ? locationFilter.value
         : "";
 
     return vehicles.filter(vehicle => {
@@ -348,9 +649,13 @@ function getFilteredVehicles() {
         const searchableText = `
             ${vehicle.brand}
             ${vehicle.model}
-            ${vehicle.year}
+            ${vehicle.year ?? ""}
             ${vehicle.fuel}
             ${vehicle.condition}
+            ${vehicle.location}
+            ${vehicle.engine}
+            ${vehicle.color}
+            ${vehicle.trim}
         `.toLowerCase();
 
         const matchesSearch = searchableText.includes(searchTerm);
@@ -359,10 +664,17 @@ function getFilteredVehicles() {
             ? vehicle.condition === condition
             : true;
 
-        return matchesBrand && matchesSearch && matchesCondition;
+        const matchesLocation = location
+            ? vehicle.location === location
+            : true;
 
+        return (
+            matchesBrand &&
+            matchesSearch &&
+            matchesCondition &&
+            matchesLocation
+        );
     });
-
 }
 
 
@@ -371,7 +683,6 @@ function getFilteredVehicles() {
 ========================================== */
 
 function renderVehicles() {
-
     if (!vehiclesGrid) return;
 
     const filteredVehicles = getFilteredVehicles();
@@ -381,35 +692,24 @@ function renderVehicles() {
         .join("");
 
     if (vehicleCount) {
-
         vehicleCount.textContent =
             `${filteredVehicles.length} ` +
             `${filteredVehicles.length === 1 ? "véhicule" : "véhicules"}`;
-
     }
 
     if (catalogueTitle) {
-
         catalogueTitle.textContent = selectedBrand
             ? `Nos ${selectedBrand}`
             : "Tous nos véhicules";
-
     }
 
     if (catalogueEmpty) {
-
         catalogueEmpty.style.display =
-            filteredVehicles.length === 0
-                ? "block"
-                : "none";
-
+            filteredVehicles.length === 0 ? "block" : "none";
     }
 
     vehiclesGrid.style.display =
-        filteredVehicles.length === 0
-            ? "none"
-            : "grid";
-
+        filteredVehicles.length === 0 ? "none" : "grid";
 }
 
 
@@ -418,20 +718,15 @@ function renderVehicles() {
 ========================================== */
 
 function selectBrand(brand) {
-
     selectedBrand = brand;
 
     renderBrands();
-
     renderVehicles();
 
-    // Amène le visiteur vers le catalogue
-    document.getElementById("catalogue")
-        ?.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
+    document.getElementById("catalogue")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
 
@@ -440,21 +735,14 @@ function selectBrand(brand) {
 ========================================== */
 
 function resetFilters() {
-
     selectedBrand = "";
 
-    if (searchInput) {
-        searchInput.value = "";
-    }
-
-    if (conditionFilter) {
-        conditionFilter.value = "";
-    }
+    if (searchInput) searchInput.value = "";
+    if (conditionFilter) conditionFilter.value = "";
+    if (locationFilter) locationFilter.value = "";
 
     renderBrands();
-
     renderVehicles();
-
 }
 
 
@@ -463,22 +751,20 @@ function resetFilters() {
 ========================================== */
 
 function openVehicleModal(vehicleId) {
-
     selectedVehicle = vehicles.find(
         vehicle => vehicle.id === Number(vehicleId)
     );
 
-    if (!selectedVehicle) return;
+    if (!selectedVehicle || !vehicleModal || !vehicleModalBody) return;
 
     const vehicle = selectedVehicle;
 
     vehicleModalBody.innerHTML = `
-
         <img
             class="modal-image"
             src="${escapeHTML(vehicle.image)}"
             alt="${escapeHTML(vehicle.brand + " " + vehicle.model)}"
-            onerror="this.onerror=null;this.src='images/default-car.jpg';"
+            onerror="this.onerror=null;this.src='images/default-car.jpeg';"
         >
 
         <div class="modal-info">
@@ -487,12 +773,10 @@ function openVehicleModal(vehicleId) {
                 ${escapeHTML(vehicle.brand)}
             </span>
 
-            <h2>
-                ${escapeHTML(vehicle.model)}
-            </h2>
+            <h2>${escapeHTML(vehicle.model)}</h2>
 
             <p class="vehicle-year">
-                ${escapeHTML(vehicle.year)}
+                Année ${formatYear(vehicle.year)}
             </p>
 
             <div class="vehicle-price">
@@ -501,21 +785,19 @@ function openVehicleModal(vehicleId) {
 
             <div class="vehicle-specs">
 
-                <span>
-                    État : ${escapeHTML(vehicle.condition)}
-                </span>
-
-                <span>
-                    Kilométrage : ${formatMileage(vehicle.mileage)}
-                </span>
-
-                <span>
-                    Carburant : ${escapeHTML(vehicle.fuel)}
-                </span>
-
-                <span>
-                    Transmission : ${escapeHTML(vehicle.transmission)}
-                </span>
+                <span>État : ${displayValue(vehicle.condition)}</span>
+                <span>Kilométrage : ${formatMileage(vehicle.mileage)}</span>
+                <span>Carburant : ${displayValue(vehicle.fuel)}</span>
+                <span>Transmission : ${displayValue(vehicle.transmission)}</span>
+                <span>Motricité : ${displayValue(vehicle.drivetrain)}</span>
+                <span>Moteur : ${displayValue(vehicle.engine)}</span>
+                <span>Finition : ${displayValue(vehicle.trim)}</span>
+                <span>Couleur : ${displayValue(vehicle.color)}</span>
+                <span>Places : ${vehicle.seats ? escapeHTML(vehicle.seats + " places") : "Non renseigné"}</span>
+                <span>Suspension : ${displayValue(vehicle.suspension)}</span>
+                <span>Climatisation : ${displayValue(vehicle.airConditioning)}</span>
+                <span>Localisation : ${displayValue(vehicle.location)}</span>
+                <span>Prix négociable : ${vehicle.negotiable ? "Oui" : "Non"}</span>
 
             </div>
 
@@ -533,13 +815,10 @@ function openVehicleModal(vehicleId) {
             </a>
 
         </div>
-
     `;
 
     vehicleModal.classList.add("open");
-
     document.body.style.overflow = "hidden";
-
 }
 
 
@@ -548,11 +827,10 @@ function openVehicleModal(vehicleId) {
 ========================================== */
 
 function closeVehicleModal() {
+    if (!vehicleModal) return;
 
     vehicleModal.classList.remove("open");
-
     document.body.style.overflow = "";
-
 }
 
 
@@ -562,13 +840,10 @@ function closeVehicleModal() {
 
 // Clic sur les marques
 brandsGrid?.addEventListener("click", event => {
-
     const brandButton = event.target.closest("[data-brand]");
-
     if (!brandButton) return;
 
     selectBrand(brandButton.dataset.brand);
-
 });
 
 
@@ -576,23 +851,24 @@ brandsGrid?.addEventListener("click", event => {
 searchInput?.addEventListener("input", renderVehicles);
 
 
-// Filtre neuf / occasion
+// Filtre état
 conditionFilter?.addEventListener("change", renderVehicles);
 
 
-// Bouton toutes les marques
+// Filtre ville
+locationFilter?.addEventListener("change", renderVehicles);
+
+
+// Réinitialisation
 resetFilterButton?.addEventListener("click", resetFilters);
 
 
 // Bouton détails
 vehiclesGrid?.addEventListener("click", event => {
-
     const detailsButton = event.target.closest("[data-details]");
-
     if (!detailsButton) return;
 
     openVehicleModal(detailsButton.dataset.details);
-
 });
 
 
@@ -600,23 +876,19 @@ vehiclesGrid?.addEventListener("click", event => {
 modalClose?.addEventListener("click", closeVehicleModal);
 
 
-// Fermeture en cliquant sur le fond
+// Clic sur le fond
 vehicleModal?.addEventListener("click", event => {
-
     if (event.target === vehicleModal) {
         closeVehicleModal();
     }
-
 });
 
 
-// Fermeture avec Escape
+// Touche Escape
 document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
         closeVehicleModal();
     }
-
 });
 
 
@@ -625,13 +897,10 @@ document.addEventListener("keydown", event => {
 ========================================== */
 
 function initializeCatalogue() {
-
     console.log("Congo Motors : catalogue initialisé.");
 
     renderBrands();
-
     renderVehicles();
-
 }
 
 initializeCatalogue();
