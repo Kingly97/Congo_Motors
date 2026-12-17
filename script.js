@@ -212,29 +212,7 @@ const vehicles = [
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Hyundai Tucson Limited 2014 à 5 500 000 FCFA."
     },
 
-    {
-        id: 9,
-        brand: "Toyota",
-        model: "RAV4 Série 2",
-        year: 2006,
-        price: 4900000,
-        condition: "Occasion",
-        mileage: null,
-        fuel: "Essence",
-        transmission: "Manuelle",
-        drivetrain: "4x4",
-        engine: "VVT-I",
-        trim: "Bien équipée",
-        seats: null,
-        color: "Rouge",
-        suspension: "Excellente",
-        negotiable: false,
-        location: "Pointe-Noire",
-        image: "images/toyota-rav4.jpeg",
-        description: "Toyota RAV4 Série 2 de 2006. Motorisation essence VVT-I, boîte manuelle et transmission 4x4. Vente urgente, prix non négociable.",
-        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota RAV4 Série 2 de 2006 à 4 900 000 FCFA."
-    },
-
+    
     {
         id: 10,
         brand: "Lexus",
