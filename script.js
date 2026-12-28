@@ -18,7 +18,7 @@ const WHATSAPP_NUMBER = "242067933469";
 const brands = [
     "Toyota", "Suzuki", "Kia", "Hyundai", "Lexus",
     "Nissan", "Mercedes-Benz", "BMW", "Land Rover",
-    "Jetour", "Changan", "Mitsubishi", "Jeep"
+    "Jetour", "Changan", "Mitsubishi", "Jeep", "GAC"
 ];
 
 
@@ -212,9 +212,31 @@ const vehicles = [
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Hyundai Tucson Limited 2014 à 5 500 000 FCFA."
     },
 
-    
     {
         id: 9,
+        brand: "Toyota",
+        model: "RAV4 Série 2",
+        year: 2006,
+        price: 4900000,
+        condition: "Occasion",
+        mileage: null,
+        fuel: "Essence",
+        transmission: "Manuelle",
+        drivetrain: "4x4",
+        engine: "VVT-I",
+        trim: "Bien équipée",
+        seats: null,
+        color: "Rouge",
+        suspension: "Excellente",
+        negotiable: false,
+        location: "Pointe-Noire",
+        image: "images/toyota-rav4.jpeg",
+        description: "Toyota RAV4 Série 2 de 2006. Motorisation essence VVT-I, boîte manuelle et transmission 4x4. Vente urgente, prix non négociable.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé par le Toyota RAV4 Série 2 de 2006 à 4 900 000 FCFA."
+    },
+
+    {
+        id: 10,
         brand: "Lexus",
         model: "RX300 ZZ",
         year: null,
@@ -237,7 +259,7 @@ const vehicles = [
     },
 
     {
-        id: 10,
+        id: 11,
         brand: "Jetour",
         model: "Dashing",
         year: 2024,
@@ -260,7 +282,7 @@ const vehicles = [
     },
 
     {
-        id: 11,
+        id: 12,
         brand: "Toyota",
         model: "Land Cruiser 200 VX.R V8",
         year: null,
@@ -283,7 +305,7 @@ const vehicles = [
     },
 
     {
-        id: 12,
+        id: 13,
         brand: "Toyota",
         model: "Land Cruiser 300 VX.R+",
         year: 2026,
@@ -307,7 +329,7 @@ const vehicles = [
     },
 
     {
-        id: 13,
+        id: 14,
         brand: "Changan",
         model: "Uni-K",
         year: 2025,
@@ -331,7 +353,7 @@ const vehicles = [
     },
 
     {
-        id: 14,
+        id: 15,
         brand: "Mitsubishi",
         model: "Montero Sport",
         year: 2018,
@@ -355,7 +377,7 @@ const vehicles = [
     },
 
     {
-        id: 15,
+        id: 16,
         brand: "Kia",
         model: "Sorento TLX",
         year: 2014,
@@ -379,7 +401,7 @@ const vehicles = [
     },
 
     {
-        id: 16,
+        id: 17,
         brand: "Jeep",
         model: "Renegade ZZ",
         year: 2019,
@@ -400,6 +422,132 @@ const vehicles = [
         image: "images/jeep-renegade.jpeg",
         description: "Jeep Renegade ZZ Full Options de 2019. 66 999 km, moteur essence, boîte automatique, transmission 4x4 et peinture vert fluo.",
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par la Jeep Renegade 2019 à 9 500 000 FCFA."
+    },
+
+
+    {
+        id: 19,
+        brand: "Toyota",
+        model: "FJ Cruiser",
+        year: 2008,
+        price: 0,
+        priceLabel: "Prix Négociable",
+        condition: "Occasion",
+        mileage: 133457,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "V6 VVT-I",
+        trim: "Full Options",
+        seats: 5,
+        color: "Noire",
+        suspension: "Excellente",
+        airConditioning: "Glaciale",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-fj-cruiser.jpeg",
+        description: "Toyota FJ Cruiser 2008. Finition Full Options, 5 places, 133 457 km au compteur, boîte automatique, transmission 4x4, motorisation essence V6 VVT-I. Suspension excellente, peinture noire et climatisation glaciale.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé(e) par la Toyota FJ Cruiser 2008. Pourriez-vous me communiquer les informations sur le prix ?"
+    },
+
+    {
+        id: 20,
+        brand: "Toyota",
+        model: "RAV4",
+        year: 2015,
+        price: 0,
+        priceLabel: "Prix Négociable",
+        condition: "Occasion",
+        mileage: 41114,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "Dual VVT-I",
+        trim: "Full Options",
+        seats: 5,
+        color: "Orange",
+        suspension: "Excellente",
+        airConditioning: "Glaciale",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-rav4-2015.jpeg",
+        description: "Toyota RAV4 2015. Finition Full Options, 5 places, 41 114 km au compteur, boîte automatique, transmission 4x4, motorisation essence Dual VVT-I. Suspension excellente, peinture orange et climatisation glaciale.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé(e) par la Toyota RAV4 2015. Pourriez-vous me communiquer les informations sur le prix ?"
+    },
+
+    {
+        id: 21,
+        brand: "Toyota",
+        model: "Hilux Travo E",
+        year: 2026,
+        price: 0,
+        priceLabel: "Prix Négociable",
+        condition: "Neuf",
+        mileage: 0,
+        fuel: "Diesel",
+        transmission: "Automatique",
+        drivetrain: "4x4",
+        engine: "2.8L",
+        trim: "E",
+        seats: 5,
+        color: "Blanche",
+        suspension: "Excellente",
+        airConditioning: "Glaciale",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-hilux-travo-2026.jpeg",
+        description: "Toyota Hilux Travo E 2026. Finition E, 5 places, véhicule neuf avec 0 km, boîte automatique, transmission 4x4, motorisation diesel 2.8L. Suspension excellente, peinture blanche et climatisation glaciale.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé(e) par la Toyota Hilux Travo E 2026. Pourriez-vous me communiquer les informations sur le prix ?"
+    },
+
+    {
+        id: 22,
+        brand: "Toyota",
+        model: "Land Cruiser Prado TX CFAO",
+        year: 2022,
+        price: 0,
+        priceLabel: "Prix Négociable",
+        condition: "Occasion",
+        mileage: 43000,
+        fuel: "Essence",
+        transmission: "Manuelle",
+        drivetrain: "4x4 intégral",
+        engine: "5L",
+        trim: "TX CFAO",
+        seats: 7,
+        color: "Grise",
+        suspension: "Excellente",
+        airConditioning: "Glaciale",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/toyota-prado-tx-cfao-2022.jpeg",
+        description: "Toyota Land Cruiser Prado TX CFAO 2022. Finition TX, 7 places, 43 000 km au compteur, boîte manuelle, transmission 4x4 intégral, motorisation essence 5L. Suspension excellente, peinture grise et climatisation glaciale.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé(e) par le Toyota Prado TX CFAO 2022. Pourriez-vous me communiquer les informations sur le prix ?"
+    },
+
+    {
+        id: 23,
+        brand: "GAC",
+        model: "GS3",
+        year: 2026,
+        price: 0,
+        priceLabel: "Prix Négociable",
+        condition: "Neuf",
+        mileage: 0,
+        fuel: "Essence",
+        transmission: "Automatique",
+        drivetrain: "Non précisée",
+        engine: "1.5L turbo",
+        trim: "Full Options",
+        seats: 5,
+        color: "Blanche",
+        suspension: "Excellente",
+        airConditioning: "Glaciale",
+        negotiable: true,
+        location: "Pointe-Noire",
+        image: "images/gac-gs3-2026.jpeg",
+        description: "GAC GS3 2026. Finition Full Options, 5 places, véhicule neuf avec 0 km, boîte automatique, transmission annoncée comme silencieuse, motorisation essence 1.5L turbo. Suspension excellente, peinture blanche et climatisation glaciale.",
+        whatsappMessage: "Bonjour Congo Motors, je suis intéressé(e) par le GAC GS3 2026. Pourriez-vous me communiquer les informations sur le prix ?"
     }
 
 ];
@@ -441,6 +589,13 @@ function formatPrice(price) {
     }
 
     return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
+}
+
+
+// Permet d'afficher un libellé personnalisé sans
+// modifier les prix des anciens véhicules.
+function formatVehiclePrice(vehicle) {
+    return vehicle.priceLabel || formatPrice(vehicle.price);
 }
 
 
@@ -488,7 +643,7 @@ Je suis intéressé par le véhicule suivant :
 Marque : ${vehicle.brand}
 Modèle : ${vehicle.model}
 Année : ${formatYear(vehicle.year)}
-Prix : ${formatPrice(vehicle.price)}
+Prix : ${formatVehiclePrice(vehicle)}
 
 Pourriez-vous me donner plus d'informations ?
 
@@ -571,7 +726,7 @@ function createVehicleCard(vehicle) {
                 </div>
 
                 <div class="vehicle-price">
-                    ${formatPrice(vehicle.price)}
+                    ${escapeHTML(formatVehiclePrice(vehicle))}
                 </div>
 
                 <div class="vehicle-actions">
@@ -758,7 +913,7 @@ function openVehicleModal(vehicleId) {
             </p>
 
             <div class="vehicle-price">
-                ${formatPrice(vehicle.price)}
+                ${escapeHTML(formatVehiclePrice(vehicle))}
             </div>
 
             <div class="vehicle-specs">
@@ -813,7 +968,7 @@ function closeVehicleModal() {
 
 
 /* ==========================================
-   15. ÉVÉNEMENTS
+   15. ÉVÉNEMENTS DU CATALOGUE
 ========================================== */
 
 // Clic sur les marques
@@ -871,7 +1026,52 @@ document.addEventListener("keydown", event => {
 
 
 /* ==========================================
-   16. INITIALISATION
+   16. MENU MOBILE
+========================================== */
+
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("navigation");
+
+function setMenu(isOpen) {
+    mainNav?.classList.toggle("active", isOpen);
+
+    menuToggle?.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle?.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+    );
+}
+
+
+// Ouverture et fermeture du menu
+menuToggle?.addEventListener("click", () => {
+    const isOpen = mainNav?.classList.contains("active");
+    setMenu(!isOpen);
+});
+
+
+// Fermeture après sélection d'une rubrique
+mainNav?.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+        setMenu(false);
+    }
+});
+
+
+// Fermeture avec Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        setMenu(false);
+    }
+});
+
+
+/* ==========================================
+   17. INITIALISATION
 ========================================== */
 
 function initializeCatalogue() {
@@ -879,6 +1079,8 @@ function initializeCatalogue() {
 
     renderBrands();
     renderVehicles();
+
+    setMenu(false);
 }
 
 initializeCatalogue();
