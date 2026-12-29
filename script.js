@@ -1,6 +1,6 @@
 /* ==========================================
    CONGO MOTORS V2
-   CATALOGUE AUTOMOBILE
+   CATALOGUE AUTOMOBILE + ANALYTICS
 ========================================== */
 
 
@@ -9,6 +9,169 @@
 ========================================== */
 
 const WHATSAPP_NUMBER = "242067933469";
+
+
+/* ==========================================
+   1B. CONGO MOTORS ANALYTICS
+========================================== */
+
+const ANALYTICS_URL =
+    "https://congo-motors-manager.yocaroinito.workers.dev/track";
+
+let analyticsAllowed =
+    localStorage.getItem("cm_analytics_consent") === "accepted";
+
+let analyticsSession = sessionStorage.getItem("cm_session_id");
+
+if (!analyticsSession) {
+    analyticsSession = window.crypto?.randomUUID
+        ? crypto.randomUUID()
+        : "cm-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+
+    sessionStorage.setItem("cm_session_id", analyticsSession);
+}
+
+
+// Envoyer un événement au Worker
+function trackEvent(eventType, vehicleName = null) {
+
+    if (!analyticsAllowed) return;
+
+    const allowedEvents = [
+        "page_view",
+        "vehicle_view",
+        "whatsapp_click"
+    ];
+
+    if (!allowedEvents.includes(eventType)) return;
+
+    fetch(ANALYTICS_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            event_type: eventType,
+            page: window.location.pathname,
+            vehicle_name: vehicleName,
+            session_id: analyticsSession
+        }),
+        keepalive: true
+    }).catch(error => {
+        console.error("Erreur Analytics :", error);
+    });
+}
+
+
+// Demander le consentement du visiteur
+function showAnalyticsConsent() {
+
+    const savedConsent = localStorage.getItem("cm_analytics_consent");
+
+    if (savedConsent === "accepted") {
+        analyticsAllowed = true;
+        trackEvent("page_view");
+        return;
+    }
+
+    if (savedConsent === "refused") {
+        analyticsAllowed = false;
+        return;
+    }
+
+    const banner = document.createElement("div");
+
+    banner.id = "cm-analytics-consent";
+
+    banner.style.cssText = `
+        position:fixed;
+        bottom:15px;
+        left:15px;
+        right:15px;
+        z-index:99999;
+        background:#171717;
+        color:white;
+        padding:20px;
+        border:1px solid #b89548;
+        border-radius:10px;
+        font-family:Arial,sans-serif;
+        box-shadow:0 5px 25px rgba(0,0,0,.3);
+        max-width:600px;
+        margin:0 auto;
+    `;
+
+    banner.innerHTML = `
+        <strong>Votre confidentialité compte</strong>
+
+        <p style="font-size:13px;line-height:1.6">
+            Congo Motors souhaite mesurer anonymement
+            les visites et les consultations de véhicules
+            afin d'améliorer son catalogue.
+            Aucun nom ni numéro de téléphone n'est collecté
+            par ce suivi.
+        </p>
+
+        <button id="cm-accept"
+            type="button"
+            style="padding:10px 15px;margin-right:8px;
+            background:#b89548;color:#111;border:0;
+            border-radius:5px;cursor:pointer">
+            Accepter
+        </button>
+
+        <button id="cm-refuse"
+            type="button"
+            style="padding:10px 15px;background:#333;
+            color:white;border:0;border-radius:5px;
+            cursor:pointer">
+            Refuser
+        </button>
+    `;
+
+    document.body.appendChild(banner);
+
+    document.getElementById("cm-accept").onclick = () => {
+        localStorage.setItem("cm_analytics_consent", "accepted");
+        analyticsAllowed = true;
+        banner.remove();
+        trackEvent("page_view");
+    };
+
+    document.getElementById("cm-refuse").onclick = () => {
+        localStorage.setItem("cm_analytics_consent", "refused");
+        analyticsAllowed = false;
+        banner.remove();
+    };
+}
+
+
+// Compter les clics WhatsApp
+document.addEventListener("click", event => {
+
+    if (!(event.target instanceof Element)) return;
+
+    const whatsappLink = event.target.closest(
+        'a[href*="wa.me/"]'
+    );
+
+    if (!whatsappLink) return;
+
+    const vehicleCard = whatsappLink.closest(".vehicle-card");
+
+    let vehicleName = null;
+
+    if (vehicleCard) {
+        const title = vehicleCard.querySelector("h3");
+        vehicleName = title ? title.textContent.trim() : null;
+    }
+
+    if (!vehicleName && selectedVehicle) {
+        vehicleName =
+            selectedVehicle.brand + " " + selectedVehicle.model;
+    }
+
+    trackEvent("whatsapp_click", vehicleName);
+});
 
 
 /* ==========================================
@@ -424,7 +587,6 @@ const vehicles = [
         whatsappMessage: "Bonjour Congo Motors, je suis intéressé par la Jeep Renegade 2019 à 9 500 000 FCFA."
     },
 
-
     {
         id: 19,
         brand: "Toyota",
@@ -592,8 +754,6 @@ function formatPrice(price) {
 }
 
 
-// Permet d'afficher un libellé personnalisé sans
-// modifier les prix des anciens véhicules.
 function formatVehiclePrice(vehicle) {
     return vehicle.priceLabel || formatPrice(vehicle.price);
 }
@@ -892,6 +1052,11 @@ function openVehicleModal(vehicleId) {
 
     const vehicle = selectedVehicle;
 
+    trackEvent(
+        "vehicle_view",
+        vehicle.brand + " " + vehicle.model
+    );
+
     vehicleModalBody.innerHTML = `
         <img
             class="modal-image"
@@ -1081,6 +1246,9 @@ function initializeCatalogue() {
     renderVehicles();
 
     setMenu(false);
+
+    // Afficher la demande de consentement après le chargement
+    showAnalyticsConsent();
 }
 
 initializeCatalogue();
